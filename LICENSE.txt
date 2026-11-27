@@ -1,0 +1,15 @@
+blade_hq - Software License
+
+Copyright (c) the author. All rights reserved.
+
+You are granted a non-exclusive, non-transferable license to use this resource on ONE (1) game server per purchase.
+
+You may edit config.lua, locales/ and web/ for your own server.
+
+You may NOT: redistribute, resell, share or leak this resource or any part of it; use it on more than one server;
+remove this license or copyright notice.
+
+This software is provided "as is", without warranty of any kind. The author is not liable for any damage or data loss.
+Always back up your database before using destructive actions.
+
+Third-party libraries in web/vendor (Leaflet, Chart.js, qrcode-generator) keep their own licenses (BSD-2, MIT, MIT).

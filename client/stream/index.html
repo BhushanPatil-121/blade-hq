@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<!--
+  PHASE 0 PROOF OF CONCEPT.
+  This page is loaded invisibly (via a NUI frame) on the WATCHED PLAYER's client. It never shows
+  anything on their screen. It:
+    1. Renders the real game view into a WebGL canvas (the same hook screenshot-basic/screencapture use).
+    2. Turns that canvas into a MediaStream with canvas.captureStream(fps).
+    3. Opens a WebRTC RTCPeerConnection carrying that stream, signaled through server/api/stream.lua.
+  No microphone or game audio is requested or attached, by design (see README "Live watch").
+-->
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  /* Not display:none: some Chromium builds stop driving rendering on fully display:none elements.
+     0x0 + clip keeps it truly invisible without that risk. */
+  #gv { position: fixed; top: 0; left: 0; width: 1px; height: 1px; clip-path: inset(0 100% 100% 0); }
+</style>
+</head>
+<body>
+<canvas id="gv" width="1280" height="720"></canvas>
+<script src="game_view.js"></script>
+<script src="stream.js"></script>
+<!-- PHASE 0b TEST ONLY: answers "does getUserMedia work in NUI, does it conflict with pma-voice".
+     Not part of the shipped video pipeline above; see mic_test.js for exactly what it does. -->
+<script src="mic_test.js"></script>
+</body>
+</html>
